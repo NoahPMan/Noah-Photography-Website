@@ -1944,7 +1944,6 @@ html:has(.street-world) {
 .street-world .site-header {
     background: rgba(27, 27, 24, 0.96);
     border-bottom-color: rgba(242, 240, 235, 0.18);
-    backdrop-filter: blur(10px);
 }
 
 .street-world .logo,
@@ -2588,7 +2587,6 @@ html:has(.sports-world) {
 .sports-world .site-header {
     background: rgba(11, 13, 16, 0.96);
     border-bottom-color: rgba(246, 244, 239, 0.14);
-    backdrop-filter: blur(12px);
 }
 
 .sports-world .logo,
@@ -3161,7 +3159,6 @@ html:has(.sports-world) {
 .site-header.hero-header.scrolled {
     background: rgba(20, 18, 14, 0.96);
     border-bottom-color: rgba(246, 244, 239, 0.14);
-    backdrop-filter: blur(12px);
 }
 
 .hero-header .logo,
