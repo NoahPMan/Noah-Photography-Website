@@ -507,6 +507,7 @@ p {
 
 .portfolio-grid {
     display: grid;
+    grid-auto-flow: dense;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 28px;
     max-width: var(--max);
@@ -2084,7 +2085,11 @@ html:has(.street-world) {
 
 .street-world .frame-caption {
     color: #f2f0eb;
-    background: rgba(17, 17, 15, 0.92);
+    background: linear-gradient(
+        180deg,
+        rgba(17, 17, 15, 0) 0%,
+        rgba(17, 17, 15, 0.88) 100%
+    );
     font-family: "Space Mono", monospace;
     font-size: 0.72rem;
     font-weight: 700;
