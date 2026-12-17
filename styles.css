@@ -1432,6 +1432,196 @@ p {
     }
 }
 
+/* =============== HOME WORLD =============== */
+
+html:has(.home-world) {
+    overflow-x: clip;
+}
+
+.home-world {
+    overflow-x: clip;
+    background: #f1ede5;
+}
+
+.home-world .portfolio-index {
+    background: #f3efe7;
+}
+
+.home-world .section {
+    padding: 112px 24px;
+}
+
+.home-world .section-head {
+    margin-bottom: 48px;
+}
+
+.home-world .section-head h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+
+
+.home-world .section-kicker {
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.home-world .index-row {
+    margin-bottom: 26px;
+    padding: 32px 0;
+    background: transparent;
+    border-bottom: 1px solid rgba(33, 30, 26, 0.16);
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease;
+}
+
+.home-world .index-row:first-of-type {
+    border-top: 1px solid rgba(33, 30, 26, 0.16);
+}
+
+.home-world .index-row:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+    border-color: rgba(33, 30, 26, 0.42);
+}
+
+.home-world .index-thumb {
+    border: 1px solid rgba(33, 30, 26, 0.12);
+    box-shadow: 0 14px 32px rgba(33, 30, 26, 0.08);
+}
+
+.home-world .index-thumb img {
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-world .index-row:hover .index-thumb img {
+    transform: scale(1.025);
+}
+
+.home-world .index-info h3 {
+    line-height: 1;
+}
+
+.home-world .index-info h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+}
+
+.home-world .index-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 14px;
+    color: var(--ink);
+    border: 1px solid rgba(33, 30, 26, 0.55);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.home-world .about-section {
+    background: #ded8cd;
+}
+
+.home-world .about-link {
+    padding: 12px 18px;
+    color: var(--off-white);
+    background: var(--ink);
+    border: 1px solid var(--ink);
+    text-decoration: none;
+}
+
+.home-world .about-link:hover,
+.home-world .about-link:focus-visible {
+    background: var(--gold-deep);
+    border-color: var(--gold-deep);
+}
+
+.home-world .services-section {
+    background: #f6f2ea;
+}
+
+.home-world .pricing-group {
+    max-width: var(--max);
+}
+
+.home-world .price-row {
+    border-bottom-color: rgba(33, 30, 26, 0.16);
+}
+
+.home-world .booking-section {
+    background: #e9e3da;
+}
+
+.home-world .booking-section .field input,
+.home-world .booking-section .field select,
+.home-world .booking-section .field textarea {
+    border-bottom-color: rgba(33, 30, 26, 0.28);
+}
+
+.home-world .booking-section .submit-btn {
+    color: var(--off-white);
+    background: var(--ink);
+    border-color: var(--ink);
+}
+
+.home-world .booking-section .submit-btn:hover,
+.home-world .booking-section .submit-btn:focus-visible {
+    background: var(--gold-deep);
+    border-color: var(--gold-deep);
+}
+
+.home-world .site-footer {
+    background: #25231f;
+    border-top: 1px solid rgba(246, 244, 239, 0.14);
+}
+
+.home-world .site-header.hero-header.scrolled {
+    background: rgba(37, 35, 31, 0.96);
+    border-bottom-color: rgba(246, 244, 239, 0.14);
+}
+
+@media (max-width: 767px) {
+    .home-world .section {
+        padding: 88px 20px;
+    }
+
+    .home-world .portfolio-index {
+        padding-top: 72px;
+    }
+
+    .home-world .section-head {
+        margin-bottom: 36px;
+    }
+
+    .home-world .index-row {
+        margin-bottom: 24px;
+        padding: 28px 0;
+    }
+
+    .home-world .index-count {
+        width: 100%;
+        min-height: 48px;
+        margin-top: 14px;
+    }
+
+    .home-world .index-thumb {
+        margin-bottom: 16px;
+    }
+
+    .home-world .about-section,
+    .home-world .services-section,
+    .home-world .booking-section {
+        padding-right: 20px;
+        padding-left: 20px;
+    }
+}
+
 /* =============== WILD ENCOUNTERS WORLD =============== */
 
 html:has(.wild-world) {
