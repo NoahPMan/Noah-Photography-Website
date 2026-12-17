@@ -3497,8 +3497,12 @@ html:has(.sports-world) {
     }
 
     .hero-actions .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
         width: 100%;
         min-height: 48px;
+        text-align: center;
     }
 
     .hero-strip {
