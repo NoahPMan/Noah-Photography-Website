@@ -61,275 +61,98 @@
     updateNavigationMode();
   }
 
-  // Featured photography carousel
-  const showcaseHero = document.getElementById("featuredWork");
+  // Hero header
+  const heroHeader = document.querySelector(".hero-header");
 
-  if (showcaseHero) {
-    const slides = Array.from(showcaseHero.querySelectorAll(".showcase-slide"));
-    const dots = Array.from(showcaseHero.querySelectorAll(".showcase-dot"));
-    const previousButton = document.getElementById("showcasePrevious");
-    const nextButton = document.getElementById("showcaseNext");
-    const pauseButton = document.getElementById("showcasePause");
-    const status = document.getElementById("showcaseStatus");
-
-    if (slides.length > 0) {
-      const intervalDuration = 5500;
-      let currentSlide = Math.max(
-        0,
-        slides.findIndex((slide) => slide.classList.contains("active")),
-      );
-      let autoplayTimer = null;
-      let manuallyPaused = reducedMotion.matches;
-      let explicitPlayback = false;
-      let pointerInside = false;
-      let focusInside = false;
-      let touchInProgress = false;
-      let touchStart = null;
-
-      function autoplayIsPaused() {
-        return (
-          manuallyPaused ||
-          (reducedMotion.matches && !explicitPlayback) ||
-          document.hidden ||
-          pointerInside ||
-          focusInside ||
-          touchInProgress
-        );
-      }
-
-      function syncAutoplay() {
-        if (autoplayIsPaused() || slides.length < 2) {
-          window.clearInterval(autoplayTimer);
-          autoplayTimer = null;
-          return;
-        }
-
-        if (autoplayTimer === null) {
-          autoplayTimer = window.setInterval(() => {
-            showSlide(currentSlide + 1, false);
-          }, intervalDuration);
-        }
-      }
-
-      function restartAutoplay() {
-        window.clearInterval(autoplayTimer);
-        autoplayTimer = null;
-        syncAutoplay();
-      }
-
-      function updatePauseButton() {
-        if (!pauseButton) {
-          return;
-        }
-
-        const isPaused =
-          manuallyPaused || (reducedMotion.matches && !explicitPlayback);
-        pauseButton.setAttribute("aria-pressed", String(isPaused));
-        pauseButton.setAttribute(
-          "aria-label",
-          isPaused ? "Play featured photographs" : "Pause featured photographs",
-        );
-
-        const label = pauseButton.querySelector("span");
-
-        if (label) {
-          label.textContent = isPaused ? "Play" : "Pause";
-        }
-      }
-
-      function showSlide(index, announce = true) {
-        if (!Number.isFinite(index)) {
-          return;
-        }
-
-        currentSlide =
-          ((index % slides.length) + slides.length) % slides.length;
-
-        slides.forEach((slide, slideIndex) => {
-          const isActive = slideIndex === currentSlide;
-          const label = slide.dataset.label || `Photograph ${slideIndex + 1}`;
-
-          slide.classList.toggle("active", isActive);
-          slide.setAttribute("aria-hidden", String(!isActive));
-          slide.setAttribute(
-            "aria-label",
-            `${slideIndex + 1} of ${slides.length}: ${label}`,
-          );
-          slide.inert = !isActive;
-        });
-
-        dots.forEach((dot, dotIndex) => {
-          const isActive = dotIndex === currentSlide;
-
-          dot.classList.toggle("active", isActive);
-
-          if (isActive) {
-            dot.setAttribute("aria-current", "true");
-          } else {
-            dot.removeAttribute("aria-current");
-          }
-        });
-
-        if (announce && status) {
-          status.textContent =
-            slides[currentSlide].dataset.label ||
-            `Featured photograph ${currentSlide + 1}`;
-        }
-      }
-
-      previousButton?.addEventListener("click", () => {
-        showSlide(currentSlide - 1);
-        restartAutoplay();
-      });
-
-      nextButton?.addEventListener("click", () => {
-        showSlide(currentSlide + 1);
-        restartAutoplay();
-      });
-
-      dots.forEach((dot) => {
-        dot.addEventListener("click", () => {
-          const index = Number(dot.dataset.slide);
-
-          if (Number.isInteger(index) && index >= 0 && index < slides.length) {
-            showSlide(index);
-            restartAutoplay();
-          }
-        });
-      });
-
-      pauseButton?.addEventListener("click", () => {
-        manuallyPaused = !manuallyPaused;
-        explicitPlayback = !manuallyPaused;
-        updatePauseButton();
-        restartAutoplay();
-      });
-
-      showcaseHero.addEventListener("mouseenter", () => {
-        pointerInside = true;
-        syncAutoplay();
-        updatePauseButton();
-      });
-
-      showcaseHero.addEventListener("mouseleave", () => {
-        pointerInside = false;
-        syncAutoplay();
-        updatePauseButton();
-      });
-
-      showcaseHero.addEventListener("focusin", () => {
-        focusInside = true;
-        syncAutoplay();
-        updatePauseButton();
-      });
-
-      showcaseHero.addEventListener("focusout", (event) => {
-        focusInside =
-          event.relatedTarget instanceof Node &&
-          showcaseHero.contains(event.relatedTarget);
-        syncAutoplay();
-        updatePauseButton();
-      });
-
-      showcaseHero.addEventListener(
-        "touchstart",
-        (event) => {
-          if (event.touches.length !== 1) {
-            touchStart = null;
-            return;
-          }
-
-          touchStart = {
-            x: event.touches[0].clientX,
-            y: event.touches[0].clientY,
-          };
-          touchInProgress = true;
-          syncAutoplay();
-          updatePauseButton();
-        },
-        { passive: true },
-      );
-
-      showcaseHero.addEventListener(
-        "touchend",
-        (event) => {
-          if (touchStart && event.changedTouches.length > 0) {
-            const deltaX = event.changedTouches[0].clientX - touchStart.x;
-            const deltaY = event.changedTouches[0].clientY - touchStart.y;
-
-            if (Math.abs(deltaX) >= 50 && Math.abs(deltaX) > Math.abs(deltaY)) {
-              showSlide(currentSlide + (deltaX < 0 ? 1 : -1));
-            }
-          }
-
-          touchStart = null;
-          touchInProgress = false;
-          restartAutoplay();
-          updatePauseButton();
-        },
-        { passive: true },
-      );
-
-      showcaseHero.addEventListener(
-        "touchcancel",
-        () => {
-          touchStart = null;
-          touchInProgress = false;
-          restartAutoplay();
-          updatePauseButton();
-        },
-        { passive: true },
-      );
-
-      showcaseHero.addEventListener("keydown", (event) => {
-        const target = event.target;
-
-        if (
-          target instanceof HTMLElement &&
-          (target.isContentEditable ||
-            ["INPUT", "SELECT", "TEXTAREA"].includes(target.tagName))
-        ) {
-          return;
-        }
-
-        if (event.key === "ArrowLeft") {
-          event.preventDefault();
-          showSlide(currentSlide - 1);
-          restartAutoplay();
-        } else if (event.key === "ArrowRight") {
-          event.preventDefault();
-          showSlide(currentSlide + 1);
-          restartAutoplay();
-        }
-      });
-
-      document.addEventListener("visibilitychange", () => {
-        syncAutoplay();
-        updatePauseButton();
-      });
-
-      const onMotionPreferenceChange = (event) => {
-        if (event.matches) {
-          manuallyPaused = true;
-          explicitPlayback = false;
-        }
-
-        syncAutoplay();
-        updatePauseButton();
-      };
-
-      if (typeof reducedMotion.addEventListener === "function") {
-        reducedMotion.addEventListener("change", onMotionPreferenceChange);
-      } else {
-        reducedMotion.addListener(onMotionPreferenceChange);
-      }
-
-      showSlide(currentSlide, false);
-      updatePauseButton();
-      syncAutoplay();
+  if (heroHeader) {
+    function syncHeaderState() {
+      heroHeader.classList.toggle("scrolled", window.scrollY > 24);
     }
+
+    window.addEventListener("scroll", syncHeaderState, { passive: true });
+    syncHeaderState();
   }
 
+  // Hero crossfade
+  const hero = document.getElementById("hero");
+
+  if (hero) {
+    const slides = Array.from(hero.querySelectorAll(".hero-slide"));
+    const intervalDuration = 5000;
+    let currentSlide = 0;
+    let autoplayTimer = null;
+    let pointerInside = false;
+    let focusInside = false;
+
+    function autoplayIsPaused() {
+      return (
+        reducedMotion.matches ||
+        document.hidden ||
+        pointerInside ||
+        focusInside
+      );
+    }
+
+    function syncAutoplay() {
+      if (autoplayIsPaused() || slides.length < 2) {
+        window.clearInterval(autoplayTimer);
+        autoplayTimer = null;
+        return;
+      }
+
+      if (autoplayTimer === null) {
+        autoplayTimer = window.setInterval(() => {
+          showSlide(currentSlide + 1);
+        }, intervalDuration);
+      }
+    }
+
+    function showSlide(index) {
+      currentSlide = ((index % slides.length) + slides.length) % slides.length;
+
+      slides.forEach((slide, slideIndex) => {
+        const isActive = slideIndex === currentSlide;
+        slide.classList.toggle("active", isActive);
+        slide.setAttribute("aria-hidden", String(!isActive));
+      });
+    }
+
+    hero.addEventListener("mouseenter", () => {
+      pointerInside = true;
+      syncAutoplay();
+    });
+
+    hero.addEventListener("mouseleave", () => {
+      pointerInside = false;
+      syncAutoplay();
+    });
+
+    hero.addEventListener("focusin", () => {
+      focusInside = true;
+      syncAutoplay();
+    });
+
+    hero.addEventListener("focusout", (event) => {
+      focusInside =
+        event.relatedTarget instanceof Node && hero.contains(event.relatedTarget);
+      syncAutoplay();
+    });
+
+    document.addEventListener("visibilitychange", syncAutoplay);
+
+    const onMotionPreferenceChange = () => {
+      syncAutoplay();
+    };
+
+    if (typeof reducedMotion.addEventListener === "function") {
+      reducedMotion.addEventListener("change", onMotionPreferenceChange);
+    } else {
+      reducedMotion.addListener(onMotionPreferenceChange);
+    }
+
+    showSlide(0);
+    syncAutoplay();
+  }
   // Portfolio lightbox
   const portfolioItems = Array.from(
     document.querySelectorAll(".portfolio-item"),

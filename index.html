@@ -10,7 +10,6 @@
       href="https://noahpman.github.io/Noah-Photography-Website/"
     />
     <meta name="theme-color" content="#f6f4ef" />
-
     <meta
       name="description"
       content="Explore portraits, couples, graduation, sports, street, and wildlife photography by Noah Manaigre, a Winnipeg, Manitoba photographer. View packages and book a session."
@@ -61,10 +60,10 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
 
-  <body>
+  <body class="home-world">
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header">
+    <header class="site-header hero-header">
       <nav class="nav" aria-label="Primary">
         <a href="index.html" class="logo">Noah Manaigre</a>
 
@@ -83,261 +82,103 @@
         </button>
 
         <ul id="navMenu" class="nav-menu">
-          <li><a href="sports.html">Sports</a></li>
-          <li><a href="portraits.html">Portraits</a></li>
-          <li><a href="street.html">Street</a></li>
-          <li><a href="nature.html">Wildlife</a></li>
-          <li><a href="#about">About</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
           <li><a href="#services">Pricing</a></li>
+          <li><a href="#about">About</a></li>
           <li><a href="#booking" class="nav-cta">Book a Session</a></li>
         </ul>
       </nav>
     </header>
 
     <main id="main">
-      <!-- FEATURED HERO -->
-      <section
-        id="featuredWork"
-        class="showcase-hero"
-        role="region"
-        aria-label="Featured photography"
-        aria-roledescription="carousel"
-        tabindex="0"
-      >
-        <div class="showcase-slides">
-          <article
-            class="showcase-slide active"
-            data-label="Couples photography"
-            aria-label="1 of 5: Couples photography"
-            aria-roledescription="slide"
-            aria-hidden="false"
-          >
-            <img
-              class="showcase-backdrop"
-              src="photos/DSC04983.jpg"
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-              decoding="async"
-            />
-            <img
-              class="showcase-image"
-              src="photos/DSC04983.jpg"
-              alt="Couple sharing a quiet moment in warm evening light"
-              width="4000"
-              height="6000"
-              fetchpriority="high"
-              decoding="async"
-            />
-          </article>
-
-          <article
-            class="showcase-slide"
-            data-label="Portrait photography"
-            aria-label="2 of 5: Portrait photography"
-            aria-roledescription="slide"
-            aria-hidden="true"
-            inert
-          >
-            <img
-              class="showcase-backdrop"
-              src="photos/DSC03619.jpg"
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-              decoding="async"
-            />
-            <img
-              class="showcase-image"
-              src="photos/DSC03619.jpg"
-              alt="Portrait of a woman standing outdoors in winter"
-              width="3891"
-              height="5837"
-              loading="lazy"
-              decoding="async"
-            />
-          </article>
-
-          <article
-            class="showcase-slide"
-            data-label="Sports photography"
-            aria-label="3 of 5: Sports photography"
-            aria-roledescription="slide"
-            aria-hidden="true"
-            inert
-          >
-            <img
-              class="showcase-backdrop"
-              src="photos/DSC04402.jpg"
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-              decoding="async"
-            />
-            <img
-              class="showcase-image"
-              src="photos/DSC04402.jpg"
-              alt="Hockey player in black and yellow holding a stick on the ice"
-              width="3588"
-              height="4484"
-              loading="lazy"
-              decoding="async"
-            />
-          </article>
-
-          <article
-            class="showcase-slide"
-            data-label="Lifestyle photography"
-            aria-label="4 of 5: Lifestyle photography"
-            aria-roledescription="slide"
-            aria-hidden="true"
-            inert
-          >
-            <img
-              class="showcase-backdrop"
-              src="photos/IMG_0527.jpg"
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-              decoding="async"
-            />
-            <img
-              class="showcase-image"
-              src="photos/IMG_0527.jpg"
-              alt="Silhouetted group canoeing at sunset"
-              width="2133"
-              height="2667"
-              loading="lazy"
-              decoding="async"
-            />
-          </article>
-
-          <article
-            class="showcase-slide"
-            data-label="Landscape photography"
-            aria-label="5 of 5: Landscape photography"
-            aria-roledescription="slide"
-            aria-hidden="true"
-            inert
-          >
-            <img
-              class="showcase-backdrop"
-              src="photos/AFE76896-931B-451A-A16E-D7BC14AD712E.jpg"
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-              decoding="async"
-            />
-            <img
-              class="showcase-image"
-              src="photos/AFE76896-931B-451A-A16E-D7BC14AD712E.jpg"
-              alt="Lighthouse among rocks beneath a lightning-filled storm sky"
-              width="2448"
-              height="3264"
-              loading="lazy"
-              decoding="async"
-            />
-          </article>
+      <!-- HERO -->
+      <section id="hero" class="hero-section" aria-labelledby="heroTitle">
+        <div class="hero-slides">
+          <figure class="hero-slide active" aria-hidden="false">
+            <picture>
+              <source
+                media="(max-width: 767px)"
+                srcset="images/hero-verticals/hockey-vertical.jpg"
+              />
+              <img
+                class="hero-slide-sports"
+                src="images/hero/hero-sports.jpg"
+                alt="Hockey players battling for the puck in front of the net"
+                width="1920"
+                height="1080"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </picture>
+          </figure>
+          <figure class="hero-slide" aria-hidden="true">
+            <picture>
+              <source
+                media="(max-width: 767px)"
+                srcset="images/hero-verticals/portrait-vertical.jpg"
+              />
+              <img
+                class="hero-slide-portrait"
+                src="images/hero/hero-portrait.jpg"
+                alt="Smiling woman in a warm outdoor portrait session"
+                width="1920"
+                height="1280"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </figure>
+          <figure class="hero-slide" aria-hidden="true">
+            <picture>
+              <source
+                media="(max-width: 767px)"
+                srcset="images/hero-verticals/iguana-vertical.jpg"
+              />
+              <img
+                class="hero-slide-wildlife"
+                src="images/hero/hero-wildlife.jpg"
+                alt="Wildlife portrait from DSC02987"
+                width="1920"
+                height="1280"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </figure>
         </div>
 
-        <div class="showcase-overlay" aria-hidden="true"></div>
+        <div class="hero-shade" aria-hidden="true"></div>
 
-        <div class="showcase-content">
-          <p class="showcase-kicker">Winnipeg, Manitoba</p>
-          <p class="showcase-brand">Photography</p>
-          <h1>Noah Manaigre</h1>
-          <p class="showcase-lede">
-            Portraits &middot; Couples &middot; Graduations &middot; Sports
+        <div class="hero-content">
+          <h1 id="heroTitle">NOAH MANAIGRE</h1>
+          <p class="hero-lede">
+            <span class="hero-lede-desktop"
+              >Winnipeg · Photographer</span
+            >
+            <span class="hero-lede-mobile"
+              >Winnipeg · Photographer</span
+            >
           </p>
-
-          <div class="showcase-buttons">
-            <a href="#portfolio" class="btn showcase-primary">View Portfolio</a>
-            <a href="#booking" class="btn showcase-outline">Book a Session</a>
+          <div class="hero-actions">
+            <a href="#booking" class="btn hero-primary">Book a Session</a>
+            <a href="#portfolio" class="btn hero-outline">View Portfolio</a>
           </div>
         </div>
 
-        <div
-          class="showcase-controls"
-          role="group"
-          aria-label="Carousel controls"
-        >
-          <button
-            id="showcasePrevious"
-            class="showcase-arrow showcase-previous"
-            type="button"
-            aria-label="Show previous photograph"
-          >
-            <span aria-hidden="true">&lsaquo;</span>
-          </button>
-
-          <div
-            class="showcase-dots"
-            role="group"
-            aria-label="Choose a featured photograph"
-          >
-            <button
-              class="showcase-dot active"
-              type="button"
-              data-slide="0"
-              aria-label="Show couples photograph"
-              aria-current="true"
-            ></button>
-            <button
-              class="showcase-dot"
-              type="button"
-              data-slide="1"
-              aria-label="Show portrait photograph"
-            ></button>
-            <button
-              class="showcase-dot"
-              type="button"
-              data-slide="2"
-              aria-label="Show sports photograph"
-            ></button>
-            <button
-              class="showcase-dot"
-              type="button"
-              data-slide="3"
-              aria-label="Show lifestyle photograph"
-            ></button>
-            <button
-              class="showcase-dot"
-              type="button"
-              data-slide="4"
-              aria-label="Show landscape photograph"
-            ></button>
-          </div>
-
-          <button
-            id="showcasePause"
-            class="showcase-pause"
-            type="button"
-            aria-label="Pause featured photographs"
-            aria-pressed="false"
-          >
-            <span aria-hidden="true">Pause</span>
-          </button>
-
-          <button
-            id="showcaseNext"
-            class="showcase-arrow showcase-next"
-            type="button"
-            aria-label="Show next photograph"
-          >
-            <span aria-hidden="true">&rsaquo;</span>
-          </button>
+        <div class="hero-strip">
+          
+          <ul aria-label="Photography services">
+            <li>Sports</li>
+            <li>Portraits</li>
+            <li>Street</li>
+            <li>Wildlife</li>
+          </ul>
+          <a href="#portfolio" class="hero-scroll" aria-label="Scroll to portfolio">
+            <span>Scroll</span>
+            <span aria-hidden="true">↓</span>
+          </a>
         </div>
-
-        <p
-          id="showcaseStatus"
-          class="sr-only"
-          aria-live="polite"
-          aria-atomic="true"
-        >
-          Couples photography
-        </p>
       </section>
-
       <!-- PORTFOLIO INDEX -->
       <section id="portfolio" class="section portfolio-index">
         <div class="section-head">
@@ -383,7 +224,7 @@
 
           <a href="nature.html" class="index-row">
             <span class="index-thumb">
-              <img src="photos/DSC02987.JPEG" alt="" loading="lazy" />
+              <img src="photos/DSC03357.jpg" alt="" loading="lazy" />
             </span>
             <span class="index-info">
               <h3>Wild Encounters</h3>
@@ -432,16 +273,12 @@
               </div>
 
               <div class="about-education">
-                <dt>Education</dt>
+                <dt>Training</dt>
                 <dd>
                   <ul class="education-list">
                     <li>
                       <strong>Pierre T. Lambert</strong>
                       <span><em>30 Days to Great Photos</em> course</span>
-                    </li>
-                    <li>
-                      <strong>Jared Polin</strong>
-                      <span>FroKnowsPhoto guides</span>
                     </li>
                   </ul>
                 </dd>
